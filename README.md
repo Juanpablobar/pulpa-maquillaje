@@ -24,3 +24,7 @@ Abre http://localhost:8123. La cámara solo funciona en `localhost` o con HTTPS.
 | `js/art.js` | Ilustraciones SVG de caras, frutas y envases |
 | `js/mirror.js` | Cámara, detección de la cara y maquillaje en canvas |
 | `js/app.js` | Interacción de la página |
+
+## Segunda propuesta
+
+[Casa Grana](https://juanpablobar.github.io/pulpa-maquillaje/casa-grana/), una marca ficticia de lujo, está en la carpeta `casa-grana/`.

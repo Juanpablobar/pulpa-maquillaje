@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Grana, doce rojos en plata</title>
+<meta name="description" content="Alta casa de color. Doce rojos de grana cochinilla en estuches de plata grabados con tus iniciales, con probador privado en vivo.">
+<meta property="og:title" content="Casa Grana, doce rojos en plata">
+<meta property="og:description" content="Pruébate los doce rojos en vivo y graba tu estuche de plata.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://juanpablobar.github.io/pulpa-maquillaje/casa-grana/img/og.png">
+<meta name="theme-color" content="#5a0716">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500&family=Italiana&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#probador">Ir al probador</a>
+<header>
+  <a class="logo" href="#inicio">Casa Grana</a>
+  <nav aria-label="Principal"><a href="#probador">Probador</a><a href="#piezas">Piezas</a><a href="#grabado">Grabado</a><a href="#salones">Salones</a></nav>
+  <a class="ask" href="#solicitud">Tu solicitud <span id="count"></span></a>
+</header>
+<main>
+<section id="inicio" class="hero">
+  <div id="stage3d" class="stage3d"><img src="img/barra.webp" alt="Labial rojo en estuche de plata junto a su capuchón" width="1100" height="1100"></div>
+  <div class="lead">
+    <h1>Doce rojos, en&nbsp;plata</h1>
+    <p>Hacemos un solo color y lo hacemos doce veces. Elige el tuyo y la casa se viste con él.</p>
+    <p class="now"><b id="now-name"></b><span id="now-text"></span></p>
+  </div>
+  <div class="reds" role="group" aria-label="Los doce rojos"></div>
+</section>
+
+<section class="origin wrap">
+  <h2>Hubo un rojo que cruzaba el océano junto a la plata</h2>
+  <div class="cols">
+    <p>La grana cochinilla vive en los nopales de Oaxaca. Durante la época colonial fue uno de los envíos más valiosos de la Nueva España, solo por detrás de la plata. Tiñó mantos de cardenales y uniformes militares.</p>
+    <p>Nosotros la volvemos a guardar en plata. El pigmento se seca al sol, se muele a mano y se funde en una barra que se recarga durante toda la vida.</p>
+    <p class="figure"><b>70.000</b> insectos, más o menos, hacen falta para una libra de pigmento. Por eso solo hacemos doce tonos.</p>
+  </div>
+</section>
+
+<section id="probador" class="booth">
+  <div class="mirror" id="mirror">
+    <div id="portrait"></div>
+    <canvas id="canvas" role="img" aria-label="Tu imagen con el rojo elegido"></canvas>
+    <div id="light" aria-hidden="true"></div>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="controls">
+    <h2>Probador privado</h2>
+    <p>Míralo en el retrato o enciende tu cámara. Tu imagen se queda en este dispositivo.</p>
+    <div class="row"><button id="cam" class="btn solid">Encender mi cámara</button><button id="up" class="btn">Usar una foto</button><button id="back" class="btn" hidden>Volver al retrato</button><input id="file" type="file" accept="image/*" hidden aria-label="Elegir foto"></div>
+    <div class="reds small" role="group" aria-label="Rojo"></div>
+    <p class="now"><b id="try-name"></b></p>
+    <div class="set"><span id="l1">Acabado</span><div class="opts" id="finish" role="group" aria-labelledby="l1"></div></div>
+    <div class="set"><span id="l2">Luz</span><div class="opts" id="lights" role="group" aria-labelledby="l2"></div></div>
+    <div class="set" id="skins-set"><span id="l3">Piel</span><div class="opts" id="skins" role="group" aria-labelledby="l3"></div></div>
+    <div class="set" id="extras-set" hidden><span id="l4">Además</span><div class="opts" id="extras" role="group" aria-labelledby="l4"></div></div>
+    <div class="row last"><button id="hold" class="btn">Mantén pulsado para ver sin color</button><button id="save" class="btn" hidden>Guardar imagen</button></div>
+  </div>
+</section>
+
+<section id="piezas" class="pieces"><div class="wrap head"><h2>Cinco piezas, hechas para durar más que tú</h2></div><div id="list"></div></section>
+
+<section id="grabado" class="engrave">
+  <div id="stageE" class="stage3d"><img src="img/barra.webp" alt="" width="1100" height="1100"></div>
+  <div class="controls">
+    <h2>Tus iniciales, a buril</h2>
+    <p>Escríbelas y míralas en la plata. Puedes girar el estuche.</p>
+    <label for="ini">Hasta tres letras</label><input id="ini" maxlength="3" autocomplete="off" spellcheck="false" value="MG">
+    <div class="opts" id="fonts" role="group" aria-label="Letra"></div>
+    <button id="take" class="btn solid">Añadir La Barra grabada</button>
+  </div>
+</section>
+
+<section id="salones" class="wrap salons"><h2>Tres salones, una persona cada vez</h2><div id="salon-list"></div></section>
+
+<section id="solicitud" class="request">
+  <div><h2>Solicita tu cita</h2><p>No vendemos en línea. Reservamos tus piezas y te recibimos a solas para probarlas.</p><div id="picked"></div></div>
+  <form id="form">
+    <label for="where">Salón</label><select id="where"></select>
+    <div class="two"><div><label for="date">Día</label><input id="date" type="date" required></div><div><label for="time">Momento</label><select id="time"><option>Por la mañana</option><option>Por la tarde</option><option>Al anochecer</option></select></div></div>
+    <label for="name">A nombre de</label><input id="name" maxlength="60" autocomplete="name" required>
+    <button class="btn solid">Enviar solicitud</button>
+    <p class="fine">Demostración: la solicitud no sale de tu navegador.</p>
+    <div id="done" role="status"></div>
+  </form>
+</section>
+
+<section class="wrap care">
+  <h2>Lo que conviene saber</h2>
+  <dl>
+    <dt>Origen del pigmento</dt><dd>La grana es de origen animal, así que nuestros rojos no son veganos.</dd>
+    <dt>Recargas</dt><dd>El estuche se compra una vez. Las recargas de La Barra cuestan US$ 68 y se cambian sin herramientas.</dd>
+    <dt>Cuidado de la plata</dt><dd>Se oscurece con el tiempo y es normal. La pulimos sin costo en cualquiera de los salones.</dd>
+    <dt>Tu cámara</dt><dd>La cara se reconoce dentro del navegador. No guardamos ni recibimos ninguna imagen.</dd>
+  </dl>
+</section>
+</main>
+<footer><p class="logo">Casa Grana</p><p>Marca ficticia creada como demostración. Las piezas, los precios y los salones son inventados.</p></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
